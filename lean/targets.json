@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "90f5dfe9baf9a41ccca5e991b3f100a4ed0aa8d41f695d3702318f4588905846",
-      "source": {
-        "revision": "901ab182bc8c13bf5970699eb90a09f4b6da0fbe",
-        "path": "README.md",
-        "sha256": "4c4a6d283273550e050b760181516fa383b1a86556cc16dd3fcd5c30a03c4ae9",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "p. 42, the first displayed bound in the paragraph on signed reciprocal sums in the 1980 monograph, PDF page 38 in the UC San Diego scan.",
-        "prior_credit": "Erdős and Graham posed the bound. Vjekoslav Kovač gave a weaker upper bound from prime reciprocals. Wouter van Doorn used counts of distinct subset sums to improve it. Bettin, Grenié, Molteni, and Sanna proved a lower bound on those counts."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a constant $c>0$ such that for every positive integer $n$ there is a choice of coefficients satisfying $0<|S_n(\\delta)|<c/2^n$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆的带符号调和和指数上界问题",
           "value": "该命题刻画两个互异调和子集和之间的最小正间距能否有统一的指数上界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "长度零在蕴涵的前件之外。长度一时非零绝对值只能是一，所以统一常数必须严格大于二。达到上界的见证被严格小于号排除。",
+        "correspondence": {
+          "conclusion": "所选系数产生的和须满足严格不等式 0 < |S_n| < c/2^n。同一个正实常数适用于每个正长度。证成闭命题给出肯定答案，证成其否定给出否定答案。",
+          "correspondence": "合法系数组有限，且仅保留分母一的项即可得到值一，所以最小正绝对值存在并取到。最小值小于阈值当且仅当至少有一个合法组的绝对值严格在零和阈值之间。两种语言与 Lean 都采用后一种表述。",
+          "definitions": "对给定正整数长度，把 Lean 的 Fin n 中下标 k 从零起算并加一，恰好得到原书的一至 n。把每个整数系数精确嵌入实数后，用遍历全体下标的有限求和计算原文的 S_n。",
+          "hypotheses": "常数为正实数，长度为正整数。每个长度的系数可重新选取，每个坐标分别属于负一、零、一。两个语言版本都明确了这三种取值。",
+          "reviewer": "site-review-40389I7B7_MIF5grerbmc8Vxg6Ts6g2xVnQUiY4_XuQ",
+          "scope": "本条对应原书第 42 页带符号倒数和段落的第一个陈列不等式和 Bloom 第 317 题第一问。同段另问是否以某个固定的更大底数衰减，以及是否最终严格超过最小公倍数的倒数。",
+          "source_statement": "Erdős 与 Graham 的 1980 年专著第 42 页第一项，在最小化时排除零并要求所有长度都满足底数二的严格上界。Erdős Problems 第 317 题第一问将它写成逐长度存在系数的等价问题。"
+        },
+        "dependencies": "冻结文件仅导入 Mathlib。命题直接依赖自然数、Fin、整数和实数转换、有限和、除法、实数绝对值、严格次序和自然数次幂。文献中的计数或近似界未作为命题的前提。",
+        "domains": "实数 c 受严格正性限制。自然数 n 以 1 ≤ n 限制到正长度。系数是 Fin n 到整数的函数，进入实数和式前作精确转换。指数仍是自然数。",
+        "evidence": {
+          "audit_sha256": "ab5e86020e76185bb2669da8a6eb88050f0280a4929689bf978ec2e0f91210c3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c3390c701181b0a04c35f085c718435c9df0c7cad7b1d7104ee1e8cd289e172"
+        },
+        "nonvacuity": "每个正长度至少有一组合法系数产生非零和。取分母为一的系数等于一，其余取零。有限非空的正绝对值集合有最小元，但这个存在性本身只确保有可比较的值。",
+        "preparer": "site-publication-901ab182bc8c13bf5970699eb90a09f4b6da0fbe",
+        "reviewer": "site-review-40389I7B7_MIF5grerbmc8Vxg6Ts6g2xVnQUiY4_XuQ",
+        "source_sha256": "4c4a6d283273550e050b760181516fa383b1a86556cc16dd3fcd5c30a03c4ae9",
+        "target_digest": "90f5dfe9baf9a41ccca5e991b3f100a4ed0aa8d41f695d3702318f4588905846"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "p. 42, the first displayed bound in the paragraph on signed reciprocal sums in the 1980 monograph, PDF page 38 in the UC San Diego scan.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham posed the bound. Vjekoslav Kovač gave a weaker upper bound from prime reciprocals. Wouter van Doorn used counts of distinct subset sums to improve it. Bettin, Grenié, Molteni, and Sanna proved a lower bound on those counts.",
+        "revision": "901ab182bc8c13bf5970699eb90a09f4b6da0fbe",
+        "sha256": "4c4a6d283273550e050b760181516fa383b1a86556cc16dd3fcd5c30a03c4ae9"
+      },
+      "state": "ready",
+      "target_digest": "90f5dfe9baf9a41ccca5e991b3f100a4ed0aa8d41f695d3702318f4588905846"
     }
   }
 }
