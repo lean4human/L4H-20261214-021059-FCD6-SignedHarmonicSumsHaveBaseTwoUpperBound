@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-021059-FCD6-SignedHarmonicSumsHaveBaseTwoUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "90f5dfe9baf9a41ccca5e991b3f100a4ed0aa8d41f695d3702318f4588905846",
+      "source": {
+        "revision": "8558eb3f327c38b04d0f28576c03141e7d722167",
+        "path": "README.md",
+        "sha256": "280f93a324d2233a1c2a8bf9185acd8ef8b8b11095c8365394e5cbaf7eff3dd3",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "p. 42, the first displayed bound in the paragraph on signed reciprocal sums in the 1980 monograph, PDF page 38 in the UC San Diego scan.",
+        "prior_credit": "Erdős and Graham posed the bound. Vjekoslav Kovač gave a weaker upper bound from prime reciprocals. Wouter van Doorn used counts of distinct subset sums to improve it. Bettin, Grenié, Molteni, and Sanna proved a lower bound on those counts."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a constant $c>0$ such that for every positive integer $n$ there is a choice of coefficients satisfying $0<|S_n(\\delta)|<c/2^n$?",
+          "title": "Erdős and Graham’s base-two upper bound question for signed harmonic sums",
+          "value": "The statement captures a uniform upper bound on the least positive gap between distinct harmonic subset sums."
+        },
+        "zh": {
+          "statement": "是否存在常数 $c>0$，使得对每个正整数 $n$，都能选取一组系数满足 $0<|S_n(\\delta)|<c/2^n$？",
+          "title": "埃尔德什与格雷厄姆的带符号调和和指数上界问题",
+          "value": "该命题刻画两个互异调和子集和之间的最小正间距能否有统一的指数上界。"
+        }
+      }
+    }
+  }
 }
