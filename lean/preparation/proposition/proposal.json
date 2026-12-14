@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a constant $c>0$",
+      "id": "uniform-constant",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使得对每个正整数 $n$，都能选取一组系数",
+      "id": "positive-length",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n    ∃ δ : Fin n → ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "系数 $\\delta_1,\\ldots,\\delta_n$ 可各自取 $\\{-1,0,1\\}$ 中的值",
+      "id": "coefficient-values",
+      "lean_fragment": "∃ δ : Fin n → ℤ,\n      (∀ k, δ k = -1 ∨ δ k = 0 ∨ δ k = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S_n(\\delta)=\\sum_{k=1}^{n}\\delta_k/k$.",
+      "id": "signed-sum",
+      "lean_fragment": "let s : ℝ := Finset.univ.sum (fun k : Fin n => (δ k : ℝ) / ((k.val : ℝ) + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfying $0<|S_n(\\delta)|<c/2^n$?",
+      "id": "nonzero-value",
+      "lean_fragment": "0 < |s| ∧ |s| < c / (2 : ℝ)^n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "满足 $0<|S_n(\\delta)|<c/2^n$？",
+      "id": "strict-base-two-bound",
+      "lean_fragment": "|s| < c / (2 : ℝ)^n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-901ab182bc8c13bf5970699eb90a09f4b6da0fbe",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the original question as a closed proposition. A verified proof would establish the uniform bound. A verified disproof would show that every proposed positive constant fails at some positive length.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. Vjekoslav Kovač obtained a weaker bound using prime reciprocals. Wouter van Doorn improved that estimate using counts of distinct subset sums, with a counting bound from Sandro Bettin, Loïc Grenié, Giuseppe Molteni, and Carlo Sanna.",
+      "motivation": "Allowing a sign or an omission at each denominator produces many harmonic sums. A small nonzero signed sum is the gap between two distinct subset sums. The question asks whether this gap can be made smaller than a constant times two to the negative length at every positive length.",
+      "statement": "Does there exist a constant $c>0$ such that for every positive integer $n$ there is a choice of coefficients satisfying $0<|S_n(\\delta)|<c/2^n$?",
+      "title": "Erdős and Graham’s base-two upper bound question for signed harmonic sums"
+    },
+    "zh": {
+      "contribution": "Lean 把原问写成闭命题。证明原命题会确立统一上界。证明其否定会表明，对任意正的候选常数，都有一个正长度使它无法给出所求界限。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆在一九八零年的专著中提出此问。维耶科斯拉夫·科瓦奇用素数倒数得到较弱上界。沃特·范多恩利用互异子集和的计数改进了该上界，所用计数下界来自桑德罗·贝廷、洛伊克·格勒涅、朱塞佩·莫尔泰尼和卡洛·桑纳。",
+      "motivation": "调和和的每一项可以取正号、负号或省略。一个很小的非零带符号和，对应两个数值不同的子集和之间的间距。原问考察是否有一个统一常数，使每个正长度的最小正间距都小于该常数除以二的长度次幂。",
+      "statement": "是否存在常数 $c>0$，使得对每个正整数 $n$，都能选取一组系数满足 $0<|S_n(\\delta)|<c/2^n$？",
+      "title": "埃尔德什与格雷厄姆的带符号调和和指数上界问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-021059-FCD6-SignedHarmonicSumsHaveBaseTwoUpperBound",
+  "review_scope": {
+    "boundary_cases": "长度零在蕴涵的前件之外。长度一时非零绝对值只能是一，所以统一常数必须严格大于二。达到上界的见证被严格小于号排除。",
+    "correspondence": {
+      "conclusion": "所选系数产生的和须满足严格不等式 0 < |S_n| < c/2^n。同一个正实常数适用于每个正长度。证成闭命题给出肯定答案，证成其否定给出否定答案。",
+      "correspondence": "合法系数组有限，且仅保留分母一的项即可得到值一，所以最小正绝对值存在并取到。最小值小于阈值当且仅当至少有一个合法组的绝对值严格在零和阈值之间。两种语言与 Lean 都采用后一种表述。",
+      "definitions": "对给定正整数长度，把 Lean 的 Fin n 中下标 k 从零起算并加一，恰好得到原书的一至 n。把每个整数系数精确嵌入实数后，用遍历全体下标的有限求和计算原文的 S_n。",
+      "hypotheses": "常数为正实数，长度为正整数。每个长度的系数可重新选取，每个坐标分别属于负一、零、一。两个语言版本都明确了这三种取值。",
+      "reviewer": "site-review-40389I7B7_MIF5grerbmc8Vxg6Ts6g2xVnQUiY4_XuQ",
+      "scope": "本条对应原书第 42 页带符号倒数和段落的第一个陈列不等式和 Bloom 第 317 题第一问。同段另问是否以某个固定的更大底数衰减，以及是否最终严格超过最小公倍数的倒数。",
+      "source_statement": "Erdős 与 Graham 的 1980 年专著第 42 页第一项，在最小化时排除零并要求所有长度都满足底数二的严格上界。Erdős Problems 第 317 题第一问将它写成逐长度存在系数的等价问题。"
+    },
+    "dependencies": "冻结文件仅导入 Mathlib。命题直接依赖自然数、Fin、整数和实数转换、有限和、除法、实数绝对值、严格次序和自然数次幂。文献中的计数或近似界未作为命题的前提。",
+    "domains": "实数 c 受严格正性限制。自然数 n 以 1 ≤ n 限制到正长度。系数是 Fin n 到整数的函数，进入实数和式前作精确转换。指数仍是自然数。",
+    "nonvacuity": "每个正长度至少有一组合法系数产生非零和。取分母为一的系数等于一，其余取零。有限非空的正绝对值集合有最小元，但这个存在性本身只确保有可比较的值。",
+    "preparer": "site-publication-901ab182bc8c13bf5970699eb90a09f4b6da0fbe",
+    "reviewer": "site-review-40389I7B7_MIF5grerbmc8Vxg6Ts6g2xVnQUiY4_XuQ",
+    "source_sha256": "4c4a6d283273550e050b760181516fa383b1a86556cc16dd3fcd5c30a03c4ae9",
+    "target_digest": "90f5dfe9baf9a41ccca5e991b3f100a4ed0aa8d41f695d3702318f4588905846"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "p. 42, the first displayed bound in the paragraph on signed reciprocal sums in the 1980 monograph, PDF page 38 in the UC San Diego scan.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham posed the bound. Vjekoslav Kovač gave a weaker upper bound from prime reciprocals. Wouter van Doorn used counts of distinct subset sums to improve it. Bettin, Grenié, Molteni, and Sanna proved a lower bound on those counts.",
+    "revision": "901ab182bc8c13bf5970699eb90a09f4b6da0fbe",
+    "sha256": "4c4a6d283273550e050b760181516fa383b1a86556cc16dd3fcd5c30a03c4ae9"
+  },
+  "source_digest": "4c4a6d283273550e050b760181516fa383b1a86556cc16dd3fcd5c30a03c4ae9",
+  "sources": {
+    "README.md": {
+      "sha256": "4c4a6d283273550e050b760181516fa383b1a86556cc16dd3fcd5c30a03c4ae9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ c : ℝ, 0 < c ∧\n  ∀ n : ℕ, 1 ≤ n →\n    ∃ δ : Fin n → ℤ,\n      (∀ k, δ k = -1 ∨ δ k = 0 ∨ δ k = 1) ∧\n      let s : ℝ := Finset.univ.sum (fun k : Fin n => (δ k : ℝ) / ((k.val : ℝ) + 1))\n      0 < |s| ∧ |s| < c / (2 : ℝ)^n\n)\n",
+    "state": "preparing",
+    "target_digest": "90f5dfe9baf9a41ccca5e991b3f100a4ed0aa8d41f695d3702318f4588905846"
+  },
+  "target_id": "proposition"
+}

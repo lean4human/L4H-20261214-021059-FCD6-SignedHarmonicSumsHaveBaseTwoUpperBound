@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "代入长度一时非零和的绝对值是一。c 等于二会碰到严格上界，因而候选常数须大于二。",
+      "clause": "uniform-constant",
+      "conclusion": "独立于 n 的同一正实数必须同时约束每个正长度的某个非零带符号和。",
+      "definitions": "c 是上界的乘法常数。Lean 的类型标为实数，题面随后以该数除以二的自然数次幂。",
+      "dependencies": "这一条的量词和正性来自实数的严格次序。命题未调用任何已有次指数估计来提供常数。",
+      "hypotheses": "0 < c 是对存在见证的约束，与后面的全长条件一同成立。各长度无需再选一个常数。",
+      "nonvacuity": "有正实常数可作为候选。长度一的合法和已有具体值，可以用它检验常数是否连这一关都满足。",
+      "quantifiers": "存在 c 的量词在对 n 的全称量词外。各长度重选的对象只有系数，c 对正整数长度统一。",
+      "scope_and_credit": "1980 年专著中 a c > 0 与 holds for all n 合读，正是全局常数。作者署名为 Paul Erdős 和 Ronald L. Graham。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于零时前件为假。n 等于一时前件成立，且此时必须实质检查所选和及严格上界。",
+      "clause": "positive-length",
+      "conclusion": "每个正长度必须有自己的合法见证。即使某个阈值以后的长度都有见证，也要覆盖阈值之前。",
+      "definitions": "自然数对应原文的长度计数，Fin n 的元素数恰为 n，表示从第一项到第 n 项的全部位置。",
+      "dependencies": "使用自然数次序和有限下标类型即可表达正长度。强于最终成立的全长范围直接来自量词结构。",
+      "hypotheses": "1 ≤ n 与正整数条件等价。因此原书从分母一开始的每个正长度均在 Lean 量化范围内。",
+      "nonvacuity": "长度从一开始，分母一对应的坐标总在 Fin n 中。因此每个被考察的长度都可构造合法非零和。",
+      "quantifiers": "固定 c 后，全称遍历 n。只有满足 1 ≤ n 的长度进入分支，在该分支存在一组依赖 n 的系数。",
+      "scope_and_credit": "原书第一项明确写 holds for all n。Bloom 第 317 题第一问把这一要求展开为 every n ≥ 1。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单个或多个坐标可以是零。全零系数组也满足取值限制，但其和无法满足后面的正性条件。",
+      "clause": "coefficient-values",
+      "conclusion": "存在见证必须满足所有坐标的取值限制，并以同一组系数计算出落在两个严格界之间的绝对值。",
+      "definitions": "Fin n → ℤ 给每个下标指定一个整数。取值负一表示取负号，零表示省略，一表示取正号。",
+      "dependencies": "固定上游声明用有理系数和集合值域约束。这三个有理值各自精确对应一个允许的整数值，故可逐点互换。",
+      "hypotheses": "逐坐标的析取约束正好给出负一、零、一。两种题面所写的各自选取允许任意组合这三个值。",
+      "nonvacuity": "令分母一对应的系数为一，其余为零，同时满足全部逐点取值条件并产生非零和。",
+      "quantifiers": "每个固定的正长度下先存在一整组系数，再对该组的每个位置全称检查三个允许值之一。",
+      "scope_and_credit": "原书第一式明写系数为零或正负一。Worley 1976 年论文所引 Hall 问题仅允许正负一，属于另一系数范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度一只有下标零，分母为一。最大下标 n 减一对应分母 n，两个端点均恰好出现一次。",
+      "clause": "signed-sum",
+      "conclusion": "Finset.univ.sum 的每个加项与原题同一分母的加项相等。所以对 s 的绝对值比较就是原式的比较。",
+      "definitions": "k.val 的范围为零到 n 减一。加一后实数分母依次为一到 n，分子由 δ k 从整数精确嵌入实数。",
+      "dependencies": "使用有限全集求和、Fin 下标值、整数及自然数到实数的转换和实数除法。和式仍是精确的有理值。",
+      "hypotheses": "自然数下标的实数值非负，加一后每个分母严格为正。系数取零时该位置的项确实为零。",
+      "nonvacuity": "在每个正长度，只有下标零取一的合法系数组使 s 精确等于一。这个直接代入可核对分母偏移。",
+      "quantifiers": "每个长度及其候选系数组确定唯一的 s。求和变量只遍历当前 Fin n 全体元素，s 由 let 定义。",
+      "scope_and_credit": "原书段首介绍式印成从零开始。第一项实际陈列式从一开始，Bloom 第一问也明确从一至 n。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取分母二、三、六的系数依次为一、负一、负一，其余为零。虽然若干坐标非零，和为零且被排除。",
+      "clause": "nonzero-value",
+      "conclusion": "每个成功见证必须产生正的绝对值，恰好实现原书最小化时排除零的要求。",
+      "definitions": "对实数 s，0 < |s| 等价于 s ≠ 0。题面排除的是和的值零，绝对值允许原和为正或负。",
+      "dependencies": "使用实数绝对值对零的判别及有限非空集合最小元的数学事实。冻结命题直接量化见证，无需引入最小元算子。",
+      "hypotheses": "取值约束仍允许零和合法系数组。非零是见证成立的附加条件，涵盖由非零项抵消所产生的零。",
+      "nonvacuity": "长度为正时，分母一的单项见证得到绝对值一。有限的合法非零绝对值集合因此确实有可达的最小值。",
+      "quantifiers": "对各正长度存在的同一系数组，计算其绝对值后同时检验非零和上界两个条件。",
+      "scope_and_credit": "原书的 where the value 0 is not allowed 对应这一条。van Doorn 第 2723 帖中的两个子集和也要求数值互异。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等于 c 除以二的 n 次幂的情况被排除。固定 n 的失败只能否定当前 c，取分母一得到的和可由更大的 c 容纳。",
+      "clause": "strict-base-two-bound",
+      "conclusion": "证明给出统一的严格底数二上界。否证需对每个正实 c 给出一个正长度，使所有合法组或和为零，或绝对值至少为该阈值。",
+      "definitions": "Lean 写 c / (2 : ℝ)^n，表示实数二的 n 次幂作分母。阈值为 c 乘以二的负 n 次幂。",
+      "dependencies": "结论只用实数除法、自然数指数和严格次序。子集和计数给出的次指数型上界与所需的二进指数速率存在量级差距。",
+      "hypotheses": "c 严格为正，二的任意自然数次幂严格为正。这使比较阈值有效，且同一见证仍要满足非零条件。",
+      "nonvacuity": "任取有限多个正长度，令 c 大于其中最大长度对应的二的幂，分母一的单项见证就满足每个所选长度的严格界。这只建立有限长度的可满足性。",
+      "quantifiers": "对同一个正实 c 和任意正整数 n，存在合法系数组使两个严格不等式同时成立，指数使用同一个 n。",
+      "scope_and_credit": "此条对应 1980 年书上的第一项及 Bloom 第一问。固定的 Erdos317.erdos_317 陈述同一上界并以 sorry 结束。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c3390c701181b0a04c35f085c718435c9df0c7cad7b1d7104ee1e8cd289e172",
+  "repository": "lean4human/L4H-20261214-021059-FCD6-SignedHarmonicSumsHaveBaseTwoUpperBound",
+  "reviewer_operation": "site-review-40389I7B7_MIF5grerbmc8Vxg6Ts6g2xVnQUiY4_XuQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "核读 Erdős 与 Graham 的 1980 年专著书名页及印刷第 42 页，UCSD 全书扫描 PDF 第 38 页。第一式要求带符号倒数和的最小正绝对值小于 c/2^n，并紧接着说明作者当时未能证明。以第一陈列式的一至 n 为分母范围。第 42 页相邻的更大底数极限和最终最小公倍数严格下界是另列子问。1980 是核实的文献年份。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=38\n\n每个 n ≥ 1 的合法系数组有限，分母一的单项给出值一。因此最小正绝对值有限且取到，最小值严格小于 c/2^n 与当前存在见证式双向等价。每个三值系数组可由两个子集的指示函数相减构造，反过来任意两个子集和之差也给出合法系数组。只有数值不同的子集和之差才产生非零见证。肯定方向为 wishpool_target_prop，否定方向为 ¬ wishpool_target_prop。否定方向需要对每一个候选正实常数找到一个正长度，在该长度排除所有合格见证。\n\n清单 1109-015 的根登记、逐题实现回执、修订 3 的管理回读与冻结坐标指向同一条目。两个本地文件与固定提交的非截断 blob 文本逐字一致，Target.lean 的 SHA-256 与冻结摘要一致。以指定 KaTeX 0.19.1 渲染两种语言实际题面及假设中的十四处行内公式。每语七处，逐字段的源码及生成的 MathML 一致。核对严格不等号、绝对值线、二的幂、三个系数值、求和上下标及分母。中文题名概括指数上界，具体底数由正文和英文题名固定。\n\n书中第一项是尚未证明的真假问题，Number theory、Open question、Erdős problems、Monograph 与原始范围相符。管理引文以作者的专著为原始出处。Bloom 第 317 题第一问重述同一命题，2026-12-12 UTC 的归档仅报告较弱估计，附同批 open 状态记录和零条证明主张，支持所记的开放状态范围。https://www.erdosproblems.com/317\n\nKovač 第 206 帖以互异素数倒数子集和作间距估计。van Doorn 2026-01-04 第 2723 帖以互异子集和的计数改进它。若把 M 个互异子集和排入长度 H_n 的区间，相邻间距共有 M−1 个，因此有最小正间距至多 H_n/(M−1)。van Doorn 帖及 Bloom 摘要所记估计的指数为 o(n)，比所求速率慢。其随机样本比较是启发式。Bettin、Grenié、Molteni、Sanna 的 arXiv:2509.10030v1 定理 1 给的是这个计数的下界。所核 2018 年 Bettin、Molteni、Sanna 定理 1.1 及命题 2.6 在正负一系数和靶值零下给出另一较弱上界，衰减指数只按对数平方增长。https://www.erdosproblems.com/forum/thread/317#post-206 https://www.erdosproblems.com/forum/thread/317#post-2723 https://arxiv.org/html/2509.10030v1#Thmtheorem1 https://doi.org/10.1016/j.crma.2018.11.007\n\nGoogle DeepMind Formal Conjectures 的固定提交 9bc65daced6ad17f08f3fada894af359ce75c38b，声明 Erdos317.erdos_317 第 32–42 行，文件头为 Apache-2.0。它用取值受限的有理系数和实数绝对值表达同一命题，证明体只有 sorry。同文件的非严格最小公倍数下界和长度四等号例属于相邻问题。现有引文角色与已核覆盖相符，所核固定材料支持将本条保留为开放问题。本结论是来源与数学内容审核。本站的目标受理和已证或已否证状态分别由相应固定提交的题仓正式 CI 及回执确认。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/317.lean#L32-L42",
+  "source_digest": "4c4a6d283273550e050b760181516fa383b1a86556cc16dd3fcd5c30a03c4ae9",
+  "target_id": "proposition"
+}
